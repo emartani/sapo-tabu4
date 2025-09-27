@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapo Multiplicador do 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>O Sapo da Tabuada do 4</h1>
+        
+        <div class="pergunta-box">
+            <p id="pergunta">Ajude o sapo a dar **N** pulos de 4! Onde ele vai parar?</p>
+        </div>
+
+        
+
+        <div class="number-line-container">
+            <div id="number-line">
+                </div>
+            <div id="sapo" class="sapo">🐸</div>
+        </div>
+
+        <div class="interacao">
+            <button id="pular-btn" disabled>PULAR! (Passo a Passo)</button>
+            <p id="feedback"></p>
+        </div>
+
+        <button id="proxima-btn" style="display: none;">Próximo Desafio</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

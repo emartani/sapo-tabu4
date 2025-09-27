@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #e6ffe6; /* Fundo de grama clara */
+    margin: 0;
+}
+
+.game-container {
+    text-align: center;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 800px;
+}
+
+h1 {
+    color: #008000; /* Verde escuro */
+}
+
+/* --- SAPO (FROG) --- */
+.sapo {
+    font-size: 30px;
+    position: absolute; 
+    top: -5px; /* NOVO AJUSTE: O sapo fica 5px abaixo do topo do .number-line-container */
+    transform: translateX(-50%); 
+    transition: left 0.5s ease-out, transform 0.2s ease-in-out; 
+    z-index: 10;
+}
+
+/* Classe para o efeito de pulo */
+.jumping {
+    transform: translate(-50%, -50px) rotate(10deg); 
+}
+
+
+/* --- RETA NUMÉRICA --- */
+.number-line-container {
+    margin-top: 50px;
+    margin-bottom: 20px; /* Espaço para o sapo pular abaixo */
+    overflow-x: auto; 
+    position: relative; /* Container da reta */
+    
+}
+
+#number-line {
+    display: flex;
+    align-items: flex-end;
+    /* Linha base preta sólida */
+    border-bottom: 2px solid #000; 
+    height: 60px; /* Altura suficiente para os traços e números */
+    position: relative;
+    padding-bottom: 5px; /* Espaço para os números abaixo da linha */
+}
+
+.mark {
+    width: 40px; 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Alinha os itens na parte de baixo */
+    align-items: center;
+    cursor: default; /* Remove o cursor de clique que estava antes */
+    user-select: none; /* Evita seleção de texto */
+}
+
+.mark-line {
+    width: 2px;
+    background-color: #000;
+    height: 10px; /* Traço pequeno */
+    margin-bottom: 0px; /* Garante que toque na linha base */
+    /* Usamos position: absolute para que ele não afete o alinhamento dos números, mas isso 
+       requer um ajuste no HTML ou JS que faremos. Por enquanto, deixaremos assim: */
+}
+
+/* Traço mais longo e vermelho para múltiplos de 4 */
+.mark[data-multiple="true"] .mark-line {
+    height: 20px;
+    background-color: #cc0000;
+}
+
+.mark-number {
+    font-size: 14px;
+    color: #333;
+    margin-top: 2px; /* Pequeno espaçamento entre o número e a linha base */
+}
+
+
+/* --- INTERAÇÃO --- */
+
+.interacao {
+    margin-top: 30px;
+}
+
+#pular-btn, #proxima-btn {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #4CAF50; 
+    color: white;
+    transition: background-color 0.3s;
+}
+
+#pular-btn:hover:not(:disabled), #proxima-btn:hover {
+    background-color: #45a049;
+}
+
+#pular-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#feedback {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
